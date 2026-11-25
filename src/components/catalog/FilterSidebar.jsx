@@ -2,8 +2,8 @@ import { useState } from "react";
 import { SlidersHorizontal, X, Package, Gavel, Home, Car, Clock } from "lucide-react";
 
 const CATEGORIES = [
-  { value: "deposito", label: "Venta Directa", icon: Package },
   { value: "remate", label: "A Rematar", icon: Gavel },
+  { value: "deposito", label: "Venta Directa", icon: Package },
   { value: "inmueble", label: "Inmuebles", icon: Home },
   { value: "vehiculo", label: "Vehículos", icon: Car },
 ];

@@ -37,10 +37,12 @@ export default function CatalogGridSlide({
   // Sort articles locally for instantaneous smooth UX
   const articles = [...rawArticles].sort((a, b) => {
     if (isRemateCategory) {
-      // Keep numerical lot order for remates
-      const lotA = parseInt(a.auctionLot || a.lotNumber || "0", 10);
-      const lotB = parseInt(b.auctionLot || b.lotNumber || "0", 10);
-      return lotA - lotB;
+      // Keep numerical lot order for remates; non-numeric (like "Sin Nro.") go to end
+      const numA = parseInt(String(a.auctionLot || a.lotNumber || "").replace(/\D/g, ""), 10);
+      const numB = parseInt(String(b.auctionLot || b.lotNumber || "").replace(/\D/g, ""), 10);
+      const valA = isNaN(numA) ? 999999 : numA;
+      const valB = isNaN(numB) ? 999999 : numB;
+      return valA - valB;
     }
     const priceA = a.price || a.estimatedPrice || 0;
     const priceB = b.price || b.estimatedPrice || 0;
@@ -62,6 +64,19 @@ export default function CatalogGridSlide({
   }
 
   if (isLoading || !shouldFetch) {
+    if (isRemateCategory) {
+      return (
+        <div className="flex flex-col gap-3">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-16 bg-white border border-gray-100 animate-pulse rounded-xl shadow-xs"
+            />
+          ))}
+        </div>
+      );
+    }
+
     return (
       <div className={viewMode === "list" ? "flex flex-col gap-4" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"}>
         {Array.from({ length: 12 }).map((_, i) => (
@@ -98,6 +113,18 @@ export default function CatalogGridSlide({
     );
   }
 
+  // Si es categoría remate: Renderizar lista limpia de Lote + Descripción (sin fotos ni botón de anotarse)
+  if (isRemateCategory) {
+    return (
+      <div className={`transition-opacity ${isFetching ? "opacity-50" : ""} flex flex-col gap-2.5 sm:gap-3`}>
+        {articles.map((a) => (
+          <AuctionLotRow key={a._id} article={a} />
+        ))}
+      </div>
+    );
+  }
+
+  // Para las demás categorías (Venta directa, vehículos, inmuebles): Renderizar tarjetas normales
   return (
     <div
       className={`transition-opacity ${isFetching ? "opacity-50" : ""} ${
@@ -118,4 +145,3 @@ export default function CatalogGridSlide({
     </div>
   );
 }
-
