@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Package } from "lucide-react";
 import { getArticles } from "../../services/api";
 import ArticleCard from "./ArticleCard";
-import AuctionLotRow from "./AuctionLotRow";
 
 export default function CatalogGridSlide({ 
   page, 
@@ -17,7 +16,7 @@ export default function CatalogGridSlide({
   onQuickView,
 }) {
   const isRemateCategory = filters.category === "remate";
-  const limitPerPage = isRemateCategory ? 50 : 12;
+  const limitPerPage = isRemateCategory ? 24 : 12;
 
   const queryParams = {
     ...filters,
@@ -64,19 +63,6 @@ export default function CatalogGridSlide({
   }
 
   if (isLoading || !shouldFetch) {
-    if (isRemateCategory) {
-      return (
-        <div className="flex flex-col gap-3">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-16 bg-white border border-gray-100 animate-pulse rounded-xl shadow-xs"
-            />
-          ))}
-        </div>
-      );
-    }
-
     return (
       <div className={viewMode === "list" ? "flex flex-col gap-4" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"}>
         {Array.from({ length: 12 }).map((_, i) => (
@@ -113,18 +99,7 @@ export default function CatalogGridSlide({
     );
   }
 
-  // Si es categoría remate: Renderizar lista limpia de Lote + Descripción (sin fotos ni botón de anotarse)
-  if (isRemateCategory) {
-    return (
-      <div className={`transition-opacity ${isFetching ? "opacity-50" : ""} flex flex-col gap-2.5 sm:gap-3`}>
-        {articles.map((a) => (
-          <AuctionLotRow key={a._id} article={a} />
-        ))}
-      </div>
-    );
-  }
-
-  // Para las demás categorías (Venta directa, vehículos, inmuebles): Renderizar tarjetas normales
+  // Renderizado en tarjeta uniforme (Grid o Lista según preferencia del usuario)
   return (
     <div
       className={`transition-opacity ${isFetching ? "opacity-50" : ""} ${

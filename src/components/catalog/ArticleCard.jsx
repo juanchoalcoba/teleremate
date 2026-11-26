@@ -96,7 +96,7 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
                 ? "bg-zinc-950/90 md:bg-zinc-950/80 text-white border border-white/20 shadow-md" 
                 : "bg-white/90 text-brand-600 border border-brand-100 shadow-sm md:backdrop-blur-sm"
             }`}>
-              Lote #{article.auctionLot}
+              {/^\d+$/.test(article.auctionLot) ? `Lote #${article.auctionLot}` : article.auctionLot}
             </span>
           )}
         </div>
@@ -177,7 +177,7 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
                   {Math.round((price || estimatedPrice) * 1.2)?.toLocaleString() || "0"}
                 </p>
               </>
-            ) : (
+            ) : (price || estimatedPrice) > 0 ? (
               <>
                 <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${
                   isDark ? "text-gray-500" : "text-gray-400"
@@ -189,6 +189,19 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
                 }`}>
                   <span className="text-xs mr-1 opacity-70">{getCurrencySymbol(currency, category)}</span>
                   {(price || estimatedPrice)?.toLocaleString() || "0"}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${
+                  isDark ? "text-gray-500" : "text-gray-400"
+                }`}>
+                  Modalidad
+                </p>
+                <p className={`text-base font-black transition-all ${
+                  isDark ? "text-amber-400" : "text-amber-700"
+                }`}>
+                  Sin Base
                 </p>
               </>
             )}

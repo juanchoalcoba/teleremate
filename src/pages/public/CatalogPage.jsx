@@ -110,7 +110,7 @@ export default function CatalogPage() {
     });
   }, [setSearchParams]);
 
-  const limitPerPage = currentCategory === "remate" ? 50 : 12;
+  const limitPerPage = currentCategory === "remate" ? 24 : 12;
 
   const queryParams = {
     ...filters,
