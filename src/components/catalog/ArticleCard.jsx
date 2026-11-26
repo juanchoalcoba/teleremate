@@ -1,13 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Tag, Share2, BookmarkPlus, Eye } from "lucide-react";
+import { ArrowRight, Tag, Share2, Eye } from "lucide-react";
 import { getImageUrl } from "../../utils/imageUtils";
 import { getCategoryLabel, getPriceLabel, getCurrencySymbol } from "../../utils/articleUtils";
 import { toast } from "react-hot-toast";
-import AnnotationModal from "../modals/AnnotationModal";
 
 export default function ArticleCard({ article, theme, onQuickView, viewMode = "grid" }) {
-  const [showAnnotationModal, setShowAnnotationModal] = useState(false);
   const { _id, title, price, estimatedPrice, images, status, category, currency } =
     article;
 
@@ -52,7 +49,6 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
   };
 
   return (
-    <>
     <Link 
       to={`/articulo/${_id}`} 
       className={`group flex ${isListView ? "flex-col sm:flex-row" : "flex-col"} h-full ${
@@ -189,7 +185,7 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
                   isDark ? "text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] group-hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" : "text-gray-900"
                 }`}>
                   <span className="text-xs mr-1 opacity-70">{getCurrencySymbol(currency, category)}</span>
-                  {(price || estimatedPrice)?.toLocaleString() || "0"}
+                  {(price || estimatedPrice)?.toLocaleString()}
                 </p>
               </>
             ) : (
@@ -215,30 +211,7 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
             <ArrowRight size={16} />
           </div>
         </div>
-
-        {category === "remate" && status !== "sold" && (
-          <div className="mt-3">
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setShowAnnotationModal(true);
-              }}
-              className="w-full bg-white hover:bg-gray-100 text-black border-2 border-black font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95"
-            >
-              <BookmarkPlus size={16} /> ANOTARME AL REMATE
-            </button>
-          </div>
-        )}
       </div>
     </Link>
-    
-    {showAnnotationModal && (
-      <AnnotationModal
-        articleId={_id}
-        onClose={() => setShowAnnotationModal(false)}
-      />
-    )}
-    </>
   );
 }
