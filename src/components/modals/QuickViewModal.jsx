@@ -175,15 +175,6 @@ export default function QuickViewModal({ article, onClose, onOpenPurchase }) {
 
           {/* Action Buttons */}
           <div className="flex flex-col gap-2">
-            {category === "remate" && status !== "sold" && (
-              <button
-                onClick={() => setShowAnnotationModal(true)}
-                className="w-full bg-white hover:bg-gray-100 text-black border-2 border-black font-black py-3 px-4 rounded-xl shadow-md transition-all text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2 active:scale-95"
-              >
-                <BookmarkPlus size={16} />
-                <span>Anotarme al Remate</span>
-              </button>
-            )}
 
             {category === "deposito" && status !== "sold" && status !== "reserved" && (
               <button

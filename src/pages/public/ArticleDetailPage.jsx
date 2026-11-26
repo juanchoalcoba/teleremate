@@ -197,13 +197,22 @@ export default function ArticleDetailPage() {
                         {getCurrencySymbol(article.currency, article.category)} {Math.round(article.estimatedPrice * 1.2)?.toLocaleString("es-UY")}
                       </p>
                     </>
-                  ) : (
+                  ) : article.estimatedPrice > 0 ? (
                     <>
                       <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
                         {getPriceLabel(article)}
                       </p>
                       <p className="text-xl sm:text-2xl md:text-3xl font-black text-white whitespace-nowrap">
                         {getCurrencySymbol(article.currency, article.category)} {article.estimatedPrice?.toLocaleString("es-UY")}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
+                        Modalidad
+                      </p>
+                      <p className="text-xl sm:text-2xl md:text-3xl font-black text-amber-400 whitespace-nowrap">
+                        Sin Base
                       </p>
                     </>
                   )}
@@ -266,14 +275,6 @@ export default function ArticleDetailPage() {
 
             {/* Action Buttons */}
             <div className="space-y-3">
-              {article.category === "remate" && article.status !== "sold" && (
-                <button
-                  onClick={() => setShowAnnotationModal(true)}
-                  className="w-full bg-white hover:bg-gray-100 text-black border-2 border-black font-black py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer mb-3"
-                >
-                  <BookmarkPlus size={18} /> ANOTARME AL REMATE
-                </button>
-              )}
 
               {(article.status !== "sold" && article.status !== "reserved" && article.category !== "remate") && (
                 <>
