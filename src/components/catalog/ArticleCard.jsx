@@ -68,6 +68,7 @@ export default function ArticleCard({ article, theme, onQuickView, viewMode = "g
           alt={title}
           loading="lazy"
           decoding="async"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">

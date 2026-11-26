@@ -59,6 +59,7 @@ export default function QuickViewModal({ article, onClose, onOpenPurchase }) {
             <img
               src={formattedImages[selectedImgIndex]}
               alt={title}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-contain transition-all duration-300"
             />
             {/* Nav Arrows if multiple */}
