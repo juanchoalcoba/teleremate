@@ -37,7 +37,7 @@ export default function CatalogPage() {
   const [quickViewArticle, setQuickViewArticle] = useState(null);
   const [purchaseModalArticle, setPurchaseModalArticle] = useState(null);
 
-  const currentCategory = searchParams.get("category") || "deposito";
+  const currentCategory = searchParams.get("category") || "remate";
   const selectedAuctionDate = searchParams.get("auctionDate") || "";
 
   const filters = {
@@ -53,8 +53,8 @@ export default function CatalogPage() {
   const page = parseInt(searchParams.get("page") || "1", 10);
 
   const CATEGORY_TABS = [
-    { value: "deposito", label: "Venta Directa", icon: Package },
     { value: "remate", label: "A Rematar", icon: Gavel },
+    { value: "deposito", label: "Venta Directa", icon: Package },
     { value: "inmueble", label: "Inmuebles", icon: Package },
     { value: "vehiculo", label: "Vehículos", icon: Package },
   ];
@@ -488,7 +488,7 @@ export default function CatalogPage() {
                 </p>
                 <button
                   onClick={() => {
-                    setSearchParams(new URLSearchParams({ category: "deposito" }));
+                    setSearchParams(new URLSearchParams({ category: "remate" }));
                   }}
                   className="mt-4 text-amber-700 font-bold text-sm hover:underline transition-colors"
                 >
