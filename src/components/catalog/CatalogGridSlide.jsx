@@ -84,11 +84,12 @@ export default function CatalogGridSlide({
           onClick={() => {
             setSearch("");
             updateFilters({
-              category: "remate",
               status: "",
               minPrice: "",
               maxPrice: "",
               auctionDate: "",
+              subcategory: "",
+              isNewCondition: "",
             });
           }}
           className="mt-4 text-amber-700 font-bold text-sm hover:underline transition-colors"

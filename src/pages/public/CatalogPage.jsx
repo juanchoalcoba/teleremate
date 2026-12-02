@@ -59,6 +59,12 @@ export default function CatalogPage() {
     { value: "vehiculo", label: "Vehículos", icon: Package },
   ];
 
+  const AUCTION_DATE_TABS = [
+    { value: "", label: "Todos" },
+    { value: "2026-12-04", label: "4 de Diciembre" },
+    { value: "2026-12-05", label: "5 de Diciembre" },
+  ];
+
   const CONDITION_TABS = [
     { value: "", label: "Todos" },
     { value: "true", label: "Nuevos" },
@@ -154,7 +160,7 @@ export default function CatalogPage() {
                 <span className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
                   Remates en línea
                 </span>
-              </div>
+          </div>
               
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase">
                 Nuestros{" "}
@@ -166,7 +172,7 @@ export default function CatalogPage() {
               <p className="text-slate-300 text-xs font-medium max-w-xl mt-1">
                 Descubra una selección curada de artículos exclusivos y oportunidades únicas.
               </p>
-            </div>
+          </div>
 
             {/* High-contrast Light Search Bar (Wide on Desktop) */}
             <div className="w-full md:w-[450px] lg:w-[540px] shrink-0 mt-3 md:mt-0">
@@ -191,8 +197,8 @@ export default function CatalogPage() {
                     <X size={14} />
                   </button>
                 )}
-              </div>
-            </div>
+          </div>
+          </div>
           </div>
         </div>
 
@@ -230,7 +236,7 @@ export default function CatalogPage() {
                   </button>
                 );
               })}
-            </div>
+          </div>
 
             {/* Sub-tabs for "Venta Directa" */}
             {filters.category === "deposito" && (
@@ -254,7 +260,7 @@ export default function CatalogPage() {
                       </button>
                     );
                   })}
-                </div>
+            </div>
 
                 {/* Subcategory Tabs with Icons */}
                 <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap no-scrollbar pb-1 px-1">
@@ -286,10 +292,35 @@ export default function CatalogPage() {
                       </button>
                     );
                   })}
+            </div>
+          </div>
+            )}
+
+
+            {/* Sub-tabs for "A Rematar" (Auction Dates) */}
+            {filters.category === "remate" && (
+              <div className="flex flex-col gap-3 pt-1">
+                <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap no-scrollbar pb-1 px-1">
+                  {AUCTION_DATE_TABS.map((dateTab) => {
+                    const isSelected = (filters.auctionDate || "") === dateTab.value;
+                    return (
+                      <button
+                        key={dateTab.label}
+                        onClick={() => updateFilters({ auctionDate: dateTab.value })}
+                        className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
+                          isSelected
+                            ? "bg-amber-50/90 border border-amber-600/40 text-amber-950 shadow-xs font-black"
+                            : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        }`}
+                      >
+                        <Calendar size={13} className={isSelected ? "text-amber-700" : "text-gray-400"} />
+                        {dateTab.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
-
 
           </div>
         </div>
@@ -349,7 +380,7 @@ export default function CatalogPage() {
             {filters.auctionDate && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 border border-amber-600/30 text-amber-950 rounded-full text-xs font-bold">
                 <Calendar size={12} className="text-amber-700" />
-                Fecha de Remate
+                {AUCTION_DATE_TABS.find((t) => t.value === filters.auctionDate)?.label || "Fecha de Remate"}
                 <button
                   onClick={() => updateFilters({ auctionDate: "" })}
                   className="hover:text-amber-700 cursor-pointer"
@@ -395,7 +426,7 @@ export default function CatalogPage() {
               <div className="text-xs font-bold text-gray-500">
                 Mostrando <span className="text-gray-900 font-black">{articles.length}</span> de{" "}
                 <span className="text-gray-900 font-black">{totalArticlesCount}</span> artículos
-              </div>
+          </div>
 
               <div className="flex items-center gap-3 self-end sm:self-auto">
                 {/* Sort Order Selector */}
@@ -410,7 +441,7 @@ export default function CatalogPage() {
                     <option value="price_asc">Precio: Menor a Mayor</option>
                     <option value="price_desc">Precio: Mayor a Menor</option>
                   </select>
-                </div>
+            </div>
 
                 {/* View Mode Buttons (Grid / List) */}
                 <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200">
@@ -432,9 +463,9 @@ export default function CatalogPage() {
                   >
                     <List size={16} />
                   </button>
-                </div>
-              </div>
             </div>
+          </div>
+          </div>
 
             {isError ? (
               <div className="flex flex-col items-center justify-center py-20 text-gray-700 bg-red-50 rounded-3xl border border-red-200">
@@ -448,7 +479,7 @@ export default function CatalogPage() {
                 <button onClick={() => refetch()} className="btn-primary">
                   Reintentar
                 </button>
-              </div>
+          </div>
             ) : totalPages === 0 && !isLoading ? (
               <div className="flex flex-col items-center justify-center py-20 text-gray-500 bg-white rounded-3xl border-2 border-dashed border-gray-200 shadow-xs">
                 <Package size={48} className="mb-4 opacity-20" />
@@ -463,7 +494,7 @@ export default function CatalogPage() {
                 >
                   Limpiar todos los filtros
                 </button>
-              </div>
+          </div>
             ) : (
               <>
                 <CatalogGridSlide
@@ -504,7 +535,7 @@ export default function CatalogPage() {
                     >
                       Siguiente
                     </button>
-                  </div>
+              </div>
                 )}
               </>
             )}

@@ -183,50 +183,39 @@ export default function ArticleDetailPage() {
 
           <div className="bg-dark-950 text-white p-8 rounded-4xl shadow-xl">
             <div className="flex items-end justify-between gap-4 mb-8">
-              {article.category !== "remate" ? (
-                <div>
-                  {article.category === "deposito" ? (
-                    <>
-                      <p className="text-gray-400 text-[10px] font-medium tracking-widest mb-1 line-through decoration-gray-500/50">
-                        Base: {getCurrencySymbol(article.currency, article.category)} {article.estimatedPrice?.toLocaleString("es-UY")}
-                      </p>
-                      <p className="text-brand-300 text-[10px] font-black mb-1 uppercase tracking-[0.2em]">
-                        Final (+20% com.)
-                      </p>
-                      <p className="text-xl sm:text-2xl md:text-3xl font-black text-white whitespace-nowrap drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-                        {getCurrencySymbol(article.currency, article.category)} {Math.round(article.estimatedPrice * 1.2)?.toLocaleString("es-UY")}
-                      </p>
-                    </>
-                  ) : article.estimatedPrice > 0 ? (
-                    <>
-                      <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
-                        {getPriceLabel(article)}
-                      </p>
-                      <p className="text-xl sm:text-2xl md:text-3xl font-black text-white whitespace-nowrap">
-                        {getCurrencySymbol(article.currency, article.category)} {article.estimatedPrice?.toLocaleString("es-UY")}
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
-                        Modalidad
-                      </p>
-                      <p className="text-xl sm:text-2xl md:text-3xl font-black text-amber-400 whitespace-nowrap">
-                        Sin Base
-                      </p>
-                    </>
-                  )}
-                </div>
-              ) : (
-                <div>
-                  <p className="text-amber-400 text-[11px] font-black uppercase tracking-[0.2em]">
-                    Super Teleremate
-                  </p>
-                  <p className="text-lg font-bold text-gray-200 mt-1">
-                    Lote #{article.auctionLot || article.lotNumber}
-                  </p>
-                </div>
-              )}
+              <div>
+                {article.category === "deposito" ? (
+                  <>
+                    <p className="text-gray-400 text-[10px] font-medium tracking-widest mb-1 line-through decoration-gray-500/50">
+                      Base: {getCurrencySymbol(article.currency, article.category)} {article.estimatedPrice?.toLocaleString("es-UY")}
+                    </p>
+                    <p className="text-brand-300 text-[10px] font-black mb-1 uppercase tracking-[0.2em]">
+                      Final (+20% com.)
+                    </p>
+                    <p className="text-xl sm:text-2xl md:text-3xl font-black text-white whitespace-nowrap drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                      {getCurrencySymbol(article.currency, article.category)} {Math.round(article.estimatedPrice * 1.2)?.toLocaleString("es-UY")}
+                    </p>
+                  </>
+                ) : article.estimatedPrice > 0 ? (
+                  <>
+                    <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
+                      {getPriceLabel(article)}
+                    </p>
+                    <p className="text-xl sm:text-2xl md:text-3xl font-black text-white whitespace-nowrap">
+                      {getCurrencySymbol(article.currency, article.category)} {article.estimatedPrice?.toLocaleString("es-UY")}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-gray-400 text-[10px] font-black mb-2 uppercase tracking-[0.2em]">
+                      Modalidad
+                    </p>
+                    <p className="text-xl sm:text-2xl md:text-3xl font-black text-amber-400 whitespace-nowrap">
+                      Sin Base
+                    </p>
+                  </>
+                )}
+              </div>
               <div className="text-right">
                 {article.category === "remate" ? (
                   <>
@@ -275,6 +264,14 @@ export default function ArticleDetailPage() {
 
             {/* Action Buttons */}
             <div className="space-y-3">
+              {article.category === "remate" && article.status !== "sold" && (
+                <button
+                  onClick={() => setShowAnnotationModal(true)}
+                  className="btn-primary bg-brand-500 hover:bg-brand-600 w-full py-3.5 text-sm font-black uppercase tracking-wider shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-95"
+                >
+                  <BookmarkPlus size={18} className="shrink-0" /> Anotarme al Remate
+                </button>
+              )}
 
               {(article.status !== "sold" && article.status !== "reserved" && article.category !== "remate") && (
                 <>

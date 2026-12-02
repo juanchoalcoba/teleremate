@@ -160,14 +160,23 @@ export default function QuickViewModal({ article, onClose, onOpenPurchase }) {
                   {standardPrice?.toLocaleString()}
                 </p>
               </div>
-            ) : (
+            ) : basePrice > 0 ? (
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">
-                  Precio Estimado
+                  {category === "remate" ? "Precio Base" : "Precio Estimado"}
                 </p>
                 <p className="text-2xl font-black text-gray-900">
                   <span className="text-sm mr-1 text-gray-500 font-bold">{currencySymbol}</span>
                   {basePrice?.toLocaleString()}
+                </p>
+              </div>
+            ) : (
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">
+                  Modalidad
+                </p>
+                <p className="text-2xl font-black text-amber-700">
+                  Sin Base
                 </p>
               </div>
             )}
@@ -175,6 +184,15 @@ export default function QuickViewModal({ article, onClose, onOpenPurchase }) {
 
           {/* Action Buttons */}
           <div className="flex flex-col gap-2">
+            {category === "remate" && status !== "sold" && (
+              <button
+                onClick={() => setShowAnnotationModal(true)}
+                className="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm hover:shadow transition-all text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2"
+              >
+                <BookmarkPlus size={16} />
+                <span>Anotarme al Remate</span>
+              </button>
+            )}
 
             {category === "deposito" && status !== "sold" && status !== "reserved" && (
               <button
