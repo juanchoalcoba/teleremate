@@ -38,7 +38,15 @@ export default function CatalogPage() {
   const [purchaseModalArticle, setPurchaseModalArticle] = useState(null);
 
   const currentCategory = searchParams.get("category") || "remate";
-  const selectedAuctionDate = searchParams.get("auctionDate") || "";
+  const rawAuctionDate = searchParams.get("auctionDate");
+  const selectedAuctionDate =
+    currentCategory === "remate"
+      ? rawAuctionDate === null
+        ? "2026-12-05"
+        : rawAuctionDate === "all"
+          ? ""
+          : rawAuctionDate
+      : "";
 
   const filters = {
     category: currentCategory,
@@ -60,7 +68,7 @@ export default function CatalogPage() {
   ];
 
   const AUCTION_DATE_TABS = [
-    { value: "", label: "Todos" },
+    { value: "all", label: "Todos" },
     { value: "2026-12-04", label: "4 de Diciembre" },
     { value: "2026-12-05", label: "5 de Diciembre" },
   ];
@@ -302,7 +310,7 @@ export default function CatalogPage() {
               <div className="flex flex-col gap-3 pt-1">
                 <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap no-scrollbar pb-1 px-1">
                   {AUCTION_DATE_TABS.map((dateTab) => {
-                    const isSelected = (filters.auctionDate || "") === dateTab.value;
+                    const isSelected = (filters.auctionDate || "all") === dateTab.value;
                     return (
                       <button
                         key={dateTab.label}
@@ -382,7 +390,7 @@ export default function CatalogPage() {
                 <Calendar size={12} className="text-amber-700" />
                 {AUCTION_DATE_TABS.find((t) => t.value === filters.auctionDate)?.label || "Fecha de Remate"}
                 <button
-                  onClick={() => updateFilters({ auctionDate: "" })}
+                  onClick={() => updateFilters({ auctionDate: "all" })}
                   className="hover:text-amber-700 cursor-pointer"
                 >
                   <X size={12} />
@@ -399,7 +407,7 @@ export default function CatalogPage() {
                   status: "",
                   minPrice: "",
                   maxPrice: "",
-                  auctionDate: "",
+                  auctionDate: currentCategory === "remate" ? "all" : "",
                 });
               }}
               className="text-xs font-bold text-amber-700 hover:underline ml-auto cursor-pointer"
